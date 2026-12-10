@@ -14,7 +14,7 @@ final class DashboardTest extends TestCase
 
     public function test_guests_are_sent_to_the_login(): void
     {
-        foreach (['/', '/negocios', '/usuarios', '/reservas', '/suscripciones', '/facturacion', '/sistema', '/sistema/incidencias', '/sistema/configuracion', '/cuenta'] as $uri) {
+        foreach (['/', '/negocios', '/usuarios', '/reservas', '/suscripciones', '/facturacion', '/sistema', '/sistema/incidencias', '/sistema/configuracion', '/cuenta', '/negocios/1'] as $uri) {
             $this->get($uri)->assertRedirect('/login');
         }
     }

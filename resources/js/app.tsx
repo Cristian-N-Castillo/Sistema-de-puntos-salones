@@ -4,12 +4,13 @@ import { createRoot } from 'react-dom/client'
 import type { ReactNode } from 'react'
 import AdminLayout from './Layouts/AdminLayout'
 import Account from './Pages/Account'
+import Businesses from './Pages/Businesses'
 import Dashboard from './Pages/Dashboard'
 import ErrorPage from './Pages/ErrorPage'
 import Login from './Pages/Login'
 import PlatformModule from './Pages/PlatformModule'
 
-const adminPages = { Account, Dashboard, PlatformModule }
+const adminPages = { Account, Businesses, Dashboard, PlatformModule }
 
 void createInertiaApp({
   title: (title) => `${title} · Kora`,

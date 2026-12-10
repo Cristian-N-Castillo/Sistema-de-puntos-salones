@@ -67,8 +67,8 @@ export default function Dashboard({ metrics }: { metrics?: PlatformMetrics }) {
             {metrics?.recentBusinesses.length === 0 && <tr><td colSpan={3}>Todavía no hay negocios registrados.</td></tr>}
             {metrics?.recentBusinesses.map(({ id, name, published, createdAt }) => (
               <tr key={id}>
-                <td>{name}</td>
-                <td>{published ? 'Publicado' : 'Sin publicar'}</td>
+                <td><Link href={`/negocios/${id}`} className="overview-table-link">{name}</Link></td>
+                <td>{published ? 'Publicado' : 'Borrador'}</td>
                 <td><time dateTime={createdAt}>{shortDate.format(new Date(createdAt))}</time></td>
               </tr>
             ))}

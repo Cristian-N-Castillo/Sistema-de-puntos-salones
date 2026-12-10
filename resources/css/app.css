@@ -1,11 +1,13 @@
 @import './tokens.css';
 @import './layouts/admin.css';
 @import './components/admin-controls.css';
+@import './components/command-palette.css';
 @import './pages/dashboard.css';
 @import './pages/platform.css';
 @import './pages/error.css';
 @import './pages/auth.css';
 @import './pages/account.css';
+@import './pages/businesses.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.5 var(--font); }

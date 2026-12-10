@@ -89,7 +89,7 @@ final class PlatformMetricsAccessTest extends TestCase
         $this->fakeMetrics(mustNotBeCalled: true);
         Gate::define('view-platform', fn (): bool => true);
 
-        $this->actingAs($this->account(99))->get('/negocios')->assertOk()
+        $this->actingAs($this->account(99))->get('/usuarios')->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page->missing('metrics'));
     }
 }

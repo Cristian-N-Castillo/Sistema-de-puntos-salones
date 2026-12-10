@@ -9,7 +9,7 @@
   --border: #ece4ee;
   --accent: #6a2c70;
   --accent-soft: #f5eaf6;
-  /* MenÃº lateral en ciruela sÃ³lido; el contenido queda en blanco. */
+  /* Menú lateral en ciruela sólido; el contenido queda en blanco. */
   --nav: #5a2260;
   --nav-ink: #fff;
   --nav-muted: #ead7ed;
@@ -22,6 +22,9 @@
   --chart: #fbf7fb;
   --on-accent: #fff;
   --danger: #b42318;
+  --success: #17663f;
+  --success-soft: #e6f4ec;
+  --neutral-soft: #f3f0f4;
   --warning: #8a5a00;
   --radius-sm: 10px;
   --radius: 16px;
@@ -52,5 +55,8 @@
   --chart: #1d1720;
   --on-accent: #1f1724;
   --danger: #ffb4ab;
+  --success: #8fd9b0;
+  --success-soft: #173326;
+  --neutral-soft: #2c2430;
   --warning: #f5c26b;
 }

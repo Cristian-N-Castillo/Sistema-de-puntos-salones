@@ -1,12 +1,4 @@
 export const platformModules = {
-  negocios: {
-    title: 'Negocios',
-    description: 'Establecimientos registrados y su proceso de incorporación.',
-    sections: [
-      { title: 'Listado de establecimientos', message: 'Los registros, las fichas y sus suscripciones requieren fuentes verificadas.' },
-      { title: 'Incorporación', message: 'Las altas del mes, los estados y los pendientes de configuración requieren un registro de incorporación.' },
-    ],
-  },
   usuarios: {
     title: 'Usuarios',
     description: 'Cuentas, clientes y profesionales registrados en Kora.',

@@ -35,7 +35,6 @@ final class PlatformNavigationTest extends TestCase
     public static function modules(): array
     {
         return [
-            'negocios' => ['/negocios', 'negocios', 'estado'],
             'usuarios' => ['/usuarios', 'usuarios', 'estado'],
             'reservas' => ['/reservas', 'reservas', 'estado'],
             'suscripciones' => ['/suscripciones', 'suscripciones', 'estado'],
@@ -64,14 +63,14 @@ final class PlatformNavigationTest extends TestCase
 
     public function test_route_parameters_cannot_choose_the_module_or_tab(): void
     {
-        $this->get('/negocios?module=sistema&tab=configuracion')->assertOk()->assertInertia(
-            fn (AssertableInertia $page) => $page->where('module', 'negocios')->where('tab', 'estado')
+        $this->get('/usuarios?module=sistema&tab=configuracion')->assertOk()->assertInertia(
+            fn (AssertableInertia $page) => $page->where('module', 'usuarios')->where('tab', 'estado')
         );
     }
 
     public function test_unknown_routes_render_the_not_found_page(): void
     {
-        foreach (['/sistema/otra', '/no-existe', '/negocios/1'] as $uri) {
+        foreach (['/sistema/otra', '/no-existe', '/negocios/abc'] as $uri) {
             $this->get($uri)->assertNotFound()->assertInertia(
                 fn (AssertableInertia $page) => $page->component('ErrorPage')->where('status', 404)
             );

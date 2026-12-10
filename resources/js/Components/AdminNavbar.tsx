@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react'
 import { Bell, LogOut, Menu, UserRound, UserRoundCog } from 'lucide-react'
-import SectionSearch from './SectionSearch'
+import CommandPalette from './CommandPalette'
 import ThemeToggle from './ThemeToggle'
 import type { DashboardProps } from '../Types/Dashboard'
 
@@ -20,7 +20,7 @@ export default function AdminNavbar({ user, notifications, mobileOpen, openMenu 
         <Menu size={21} aria-hidden="true" />
       </button>
       <span className="topbar-label">Superadministración</span>
-      <SectionSearch />
+      <CommandPalette />
       <ThemeToggle />
       <details className="topbar-menu">
         <summary className="icon-button" aria-label="Notificaciones"><Bell size={20} /></summary>

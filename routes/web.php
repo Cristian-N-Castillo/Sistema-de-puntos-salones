@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,7 +18,10 @@ Route::post('/logout', [SessionController::class, 'destroy'])->middleware('auth'
 Route::middleware(['auth', 'auth.session', 'can:view-platform'])->group(function (): void {
     Route::get('/', DashboardController::class)->name('dashboard');
 
-    foreach (['negocios', 'usuarios', 'reservas', 'suscripciones', 'facturacion', 'sistema'] as $module) {
+    Route::get('/negocios', [BusinessController::class, 'index'])->name('negocios');
+    Route::get('/negocios/{negocio}', [BusinessController::class, 'show'])->whereNumber('negocio')->name('negocios.show');
+
+    foreach (['usuarios', 'reservas', 'suscripciones', 'facturacion', 'sistema'] as $module) {
         Route::get('/'.$module, DashboardController::class)->defaults('module', $module)->name($module);
     }
 
