@@ -1,5 +1,5 @@
 export type DashboardProps = {
-  user: { name: string } | null
+  user: { name: string; email: string } | null
   notifications: { id: string; message: string }[]
 }
 

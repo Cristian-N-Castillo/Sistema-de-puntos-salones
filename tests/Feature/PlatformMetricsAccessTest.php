@@ -3,8 +3,7 @@
 namespace Tests\Feature;
 
 use App\Contracts\PlatformMetrics;
-use Illuminate\Auth\GenericUser;
-use Illuminate\Contracts\Auth\Authenticatable;
+use App\Models\Usuario;
 use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Testing\AssertableInertia;
@@ -44,46 +43,53 @@ final class PlatformMetricsAccessTest extends TestCase
         });
     }
 
+    private function account(int $id): Usuario
+    {
+        $usuario = new Usuario(['nombre' => "Cuenta {$id}", 'correo' => "cuenta{$id}@kora.test"]);
+        $usuario->id = $id;
+
+        return $usuario;
+    }
+
     public function test_guests_never_trigger_the_global_query(): void
     {
         $this->fakeMetrics(mustNotBeCalled: true);
 
-        $this->get('/?role=superadmin&view-platform=1')->assertOk()->assertInertia(
-            fn (AssertableInertia $page) => $page->component('Dashboard')->missing('metrics')
-        );
+        $this->get('/?role=superadmin&view-platform=1')->assertRedirect('/login');
     }
 
-    public function test_signed_in_users_without_platform_permission_are_denied(): void
+    public function test_accounts_without_platform_permission_are_denied(): void
     {
         $this->fakeMetrics(mustNotBeCalled: true);
+        Gate::define('view-platform', fn (Usuario $user): bool => false);
 
-        $this->actingAs(new GenericUser(['id' => 1, 'name' => 'Cuenta de negocio']))
-            ->get('/')->assertOk()->assertInertia(
-                fn (AssertableInertia $page) => $page->missing('metrics')
-            );
+        $this->actingAs($this->account(1))->get('/')->assertForbidden()->assertInertia(
+            fn (AssertableInertia $page) => $page->component('ErrorPage')->where('status', 403)->missing('metrics')
+        );
     }
 
     public function test_platform_administrators_receive_verified_metrics(): void
     {
         $this->fakeMetrics();
-        Gate::define('view-platform', fn (Authenticatable $user): bool => $user->getAuthIdentifier() === 99);
+        Gate::define('view-platform', fn (Usuario $user): bool => $user->id === 99);
 
-        $this->actingAs(new GenericUser(['id' => 99, 'name' => 'Superadministración']))
-            ->get('/')->assertOk()->assertInertia(
-                fn (AssertableInertia $page) => $page
-                    ->where('metrics.businesses', 3)
-                    ->where('metrics.users', 0)
-                    ->where('metrics.activeBusinesses', null)
-                    ->where('metrics.revenue', null)
-                    ->where('metrics.recentBusinesses.0.name', 'Salón de prueba')
-            );
+        $this->actingAs($this->account(99))->get('/')->assertOk()->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Dashboard')
+                ->where('metrics.businesses', 3)
+                ->where('metrics.users', 0)
+                ->where('metrics.activeBusinesses', null)
+                ->where('metrics.revenue', null)
+                ->where('metrics.recentBusinesses.0.name', 'Salón de prueba')
+        );
     }
 
     public function test_module_pages_do_not_query_global_metrics(): void
     {
         $this->fakeMetrics(mustNotBeCalled: true);
-        Gate::define('view-platform', fn (?Authenticatable $user = null): bool => true);
+        Gate::define('view-platform', fn (): bool => true);
 
-        $this->get('/negocios')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->missing('metrics'));
+        $this->actingAs($this->account(99))->get('/negocios')->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page->missing('metrics'));
     }
 }

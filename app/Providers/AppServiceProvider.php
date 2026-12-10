@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Contracts\PlatformMetrics;
+use App\Models\Usuario;
 use App\Services\PostgreSqlPlatformMetrics;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Gate;
@@ -17,8 +18,8 @@ final class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Permiso explícito de plataforma. bdsalon todavía no registra superadministradores,
-        // así que nadie lo obtiene; los invitados nunca pasan esta comprobación.
-        Gate::define('view-platform', fn (Authenticatable $user): bool => false);
+        // Permiso explícito de plataforma: solo una fila vigente en administradores_plataforma lo otorga.
+        // Los invitados nunca pasan esta comprobación y la membresía en un negocio no la concede.
+        Gate::define('view-platform', fn (Authenticatable $user): bool => $user instanceof Usuario && $user->esSuperadministrador());
     }
 }

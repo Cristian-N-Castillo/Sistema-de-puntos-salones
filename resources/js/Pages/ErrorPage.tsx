@@ -18,7 +18,9 @@ export default function ErrorPage({ status }: { status: number }) {
       <p className="error-status">Error {status}</p>
       <h1>{title}</h1>
       <p>{description}</p>
-      <Link href="/">Volver al resumen</Link>
+      {status === 403
+        ? <Link href="/logout" method="post" as="button" className="error-action">Cerrar sesión</Link>
+        : <Link href="/">Volver al resumen</Link>}
     </main>
   )
 }

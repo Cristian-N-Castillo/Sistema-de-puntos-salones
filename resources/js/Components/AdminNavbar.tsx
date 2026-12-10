@@ -1,4 +1,5 @@
-import { Bell, Menu, UserRound } from 'lucide-react'
+import { Link } from '@inertiajs/react'
+import { Bell, LogOut, Menu, UserRound } from 'lucide-react'
 import SectionSearch from './SectionSearch'
 import ThemeToggle from './ThemeToggle'
 import type { DashboardProps } from '../Types/Dashboard'
@@ -31,7 +32,15 @@ export default function AdminNavbar({ user, notifications, mobileOpen, openMenu 
       </details>
       <details className="topbar-menu">
         <summary className="avatar" aria-label="Perfil de usuario"><UserRound size={19} /></summary>
-        <div className="popover"><strong>Perfil de usuario</strong><p>{user?.name || 'Sin sesión iniciada'}</p></div>
+        <div className="popover">
+          <strong>{user?.name ?? 'Sin sesión iniciada'}</strong>
+          {user && <p>{user.email}</p>}
+          {user && (
+            <Link href="/logout" method="post" as="button" className="popover-action">
+              <LogOut size={16} aria-hidden="true" />Cerrar sesión
+            </Link>
+          )}
+        </div>
       </details>
     </header>
   )

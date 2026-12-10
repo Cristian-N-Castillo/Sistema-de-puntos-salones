@@ -4,3 +4,4 @@
 .error-page .error-status { color: var(--accent); font-size: .875rem; font-weight: 650; }
 .error-page a { margin-top: var(--space-2); color: var(--accent); font-weight: 650; }
 .error-page a:hover { text-decoration: underline; }
+.error-page .error-action { margin-top: var(--space-2); padding: 0; border: 0; background: none; color: var(--accent); font-weight: 650; }

@@ -20,6 +20,9 @@
   --backdrop: #2a102899;
   --shadow: 0 10px 32px #3a14401a;
   --chart: #fbf7fb;
+  --on-accent: #fff;
+  --danger: #b42318;
+  --warning: #8a5a00;
   --radius-sm: 10px;
   --radius: 16px;
   --space-1: 8px;
@@ -47,4 +50,7 @@
   --focus: #e7b9ec;
   --backdrop: #0b070dcc;
   --chart: #1d1720;
+  --on-accent: #1f1724;
+  --danger: #ffb4ab;
+  --warning: #f5c26b;
 }

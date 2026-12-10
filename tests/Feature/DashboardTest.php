@@ -3,35 +3,30 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\TestCase;
-use Inertia\Testing\AssertableInertia;
 
 final class DashboardTest extends TestCase
 {
-    public function test_guest_only_receives_the_empty_dashboard(): void
+    protected function setUp(): void
     {
+        parent::setUp();
         $this->withoutVite();
-
-        $this->get(route('dashboard'))->assertOk()->assertInertia(
-            fn (AssertableInertia $page) => $page
-                ->component('Dashboard')
-                ->missing('business')
-                ->where('user', null)
-                ->has('notifications', 0)
-        );
     }
 
-    public function test_request_parameters_cannot_enable_admin_data(): void
+    public function test_guests_are_sent_to_the_login(): void
     {
-        $this->withoutVite();
-        $version = $this->get(route('dashboard'))->assertOk()->viewData('page')['version'] ?? '';
+        foreach (['/', '/negocios', '/usuarios', '/reservas', '/suscripciones', '/sistema', '/sistema/incidencias', '/sistema/configuracion'] as $uri) {
+            $this->get($uri)->assertRedirect('/login');
+        }
+    }
 
-        $this->get(route('dashboard', ['business' => 'untrusted', 'role' => 'superadmin']), [
-            'X-Inertia' => 'true',
-            'X-Inertia-Version' => $version,
-        ])
-            ->assertOk()
-            ->assertJsonMissingPath('props.business')
-            ->assertJsonPath('props.user', null)
-            ->assertJsonCount(0, 'props.notifications');
+    public function test_request_parameters_cannot_grant_access(): void
+    {
+        $this->get('/?role=superadmin&view-platform=1&business=untrusted')->assertRedirect('/login');
+        $this->getJson('/?role=superadmin')->assertUnauthorized();
+    }
+
+    public function test_login_page_is_public(): void
+    {
+        $this->get('/login')->assertOk()->assertInertia(fn ($page) => $page->component('Login')->where('user', null));
     }
 }
