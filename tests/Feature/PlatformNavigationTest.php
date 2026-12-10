@@ -39,6 +39,7 @@ final class PlatformNavigationTest extends TestCase
             'usuarios' => ['/usuarios', 'usuarios', 'estado'],
             'reservas' => ['/reservas', 'reservas', 'estado'],
             'suscripciones' => ['/suscripciones', 'suscripciones', 'estado'],
+            'facturacion' => ['/facturacion', 'facturacion', 'estado'],
             'sistema' => ['/sistema', 'sistema', 'estado'],
             'sistema incidencias' => ['/sistema/incidencias', 'sistema', 'incidencias'],
             'sistema configuracion' => ['/sistema/configuracion', 'sistema', 'configuracion'],

@@ -1,0 +1,57 @@
+/* Mi cuenta y seguridad: secciones en dos columnas (descripción y contenido). */
+.account-status { max-width: 900px; margin: 0 0 var(--space-3); padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent); font-size: .875rem; }
+.account-sections { max-width: 900px; }
+.account-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-2) var(--space-5); padding-block: var(--space-4); border-top: 1px solid var(--border); }
+.account-section-intro h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.account-section-intro p { margin: 6px 0 0; color: var(--muted); font-size: .875rem; }
+.account-soon { padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .72rem; font-weight: 600; }
+.account-pending { margin: 0; color: var(--muted); font-size: .875rem; }
+
+.account-profile { display: grid; margin: 0; }
+.account-profile > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-2); padding-block: 9px; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.account-profile > div:first-child { padding-top: 0; }
+.account-profile dt { color: var(--muted); }
+.account-profile dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.account-form { display: grid; gap: var(--space-2); max-width: 420px; }
+.account-field { display: grid; gap: 6px; }
+.account-field label { font-size: .875rem; font-weight: 600; }
+.account-password { position: relative; }
+.account-password input { width: 100%; height: 42px; padding: 0 44px 0 36px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); transition: border-color 120ms ease, box-shadow 120ms ease; }
+.account-password input:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.account-password input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.account-password input[aria-invalid='true'] { border-color: var(--danger); }
+.account-input-icon { position: absolute; inset-block: 0; inset-inline-start: 12px; margin-block: auto; color: var(--muted); pointer-events: none; }
+.account-reveal { position: absolute; inset-block: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.account-reveal:hover { background: var(--accent-soft); color: var(--accent); }
+
+.account-error, .account-hint { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .82rem; }
+.account-error { color: var(--danger); }
+.account-error svg { flex: none; }
+.account-hint { color: var(--warning); font-weight: 600; }
+.account-note { margin: 0; color: var(--muted); font-size: .82rem; }
+
+.account-requirements { display: grid; gap: 4px; margin: -2px 0 2px; padding: 0; list-style: none; color: var(--muted); font-size: .82rem; }
+.account-requirements li { display: flex; align-items: center; gap: 8px; }
+.account-requirements li[data-met='true'] { color: var(--accent); }
+.account-dot { width: 6px; height: 6px; margin-inline: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
+
+.account-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-height: 40px; padding: 8px 16px; border-radius: var(--radius-sm); font-weight: 650; font-size: .9rem; }
+.account-button-primary { border: 0; background: var(--accent); color: var(--on-accent); }
+.account-button-primary:hover:not(:disabled) { filter: brightness(1.12); }
+.account-button-secondary { border: 1px solid var(--border); background: var(--surface); color: var(--accent); }
+.account-button-secondary:hover:not(:disabled) { background: var(--accent-soft); }
+.account-button:disabled { opacity: .75; cursor: progress; }
+.account-spinner { animation: account-spin 800ms linear infinite; }
+@keyframes account-spin { to { transform: rotate(360deg); } }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .account-section { grid-template-columns: 1fr; }
+  .account-profile > div { grid-template-columns: 8rem minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-spinner { animation-duration: 2s; }
+  .account-password input { transition: none; }
+}

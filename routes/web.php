@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -12,10 +13,11 @@ Route::middleware('guest')->group(function (): void {
 Route::post('/logout', [SessionController::class, 'destroy'])->middleware('auth')->name('logout');
 
 // Toda la superadministración exige sesión y el permiso explícito de plataforma, validados en el servidor.
-Route::middleware(['auth', 'can:view-platform'])->group(function (): void {
+// auth.session cierra las sesiones de otros equipos cuando cambia la contraseña.
+Route::middleware(['auth', 'auth.session', 'can:view-platform'])->group(function (): void {
     Route::get('/', DashboardController::class)->name('dashboard');
 
-    foreach (['negocios', 'usuarios', 'reservas', 'suscripciones', 'sistema'] as $module) {
+    foreach (['negocios', 'usuarios', 'reservas', 'suscripciones', 'facturacion', 'sistema'] as $module) {
         Route::get('/'.$module, DashboardController::class)->defaults('module', $module)->name($module);
     }
 
@@ -24,4 +26,10 @@ Route::middleware(['auth', 'can:view-platform'])->group(function (): void {
 
     Route::get('/sistema/configuracion', DashboardController::class)
         ->defaults('module', 'sistema')->defaults('tab', 'configuracion')->name('sistema.configuracion');
+
+    Route::get('/cuenta', [AccountController::class, 'show'])->name('cuenta');
+    Route::put('/cuenta/contrasena', [AccountController::class, 'updatePassword'])
+        ->middleware('throttle:6,1')->name('cuenta.contrasena');
+    Route::delete('/cuenta/otras-sesiones', [AccountController::class, 'logoutOtherDevices'])
+        ->middleware('throttle:6,1')->name('cuenta.sesiones');
 });

@@ -23,7 +23,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/');
         // La contraseña se valida tal como se escribió: no se recortan sus espacios.
-        $middleware->trimStrings(except: ['contrasena']);
+        $middleware->trimStrings(except: ['contrasena', 'contrasena_actual', 'contrasena_confirmation', 'contrasena_confirmar']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Sin modo depuración, los errores HTTP se muestran con la interfaz de Kora y sin detalles internos.

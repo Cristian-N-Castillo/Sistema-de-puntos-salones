@@ -24,10 +24,20 @@ export const platformModules = {
   },
   suscripciones: {
     title: 'Planes y suscripciones',
-    description: 'Oferta comercial y facturación propia de Kora.',
+    description: 'Planes que ofrece Kora y la suscripción de cada negocio.',
     sections: [
-      { title: 'Catálogo de planes', message: 'El catálogo y los estados de suscripción están pendientes de una fuente verificable.' },
-      { title: 'Ingresos de Kora', message: 'El cálculo requiere registros de facturación de la plataforma.' },
+      { title: 'Catálogo de planes', message: 'El catálogo, los precios y los límites de cada plan requieren un registro de planes verificable.' },
+      { title: 'Suscripciones de negocios', message: 'El plan vigente, las renovaciones y los cambios de plan requieren un registro de suscripciones.' },
+    ],
+  },
+  facturacion: {
+    title: 'Facturación',
+    description: 'Cobros de Kora a los negocios. No incluye las ventas de cada negocio.',
+    sections: [
+      { title: 'Facturas emitidas', message: 'El listado de facturas, sus montos y estados requieren las tablas de facturación de la plataforma, que aún no existen.' },
+      { title: 'Pagos recibidos', message: 'Los pagos conciliados y los ingresos de Kora se mostrarán cuando exista un registro de cobros a negocios.' },
+      { title: 'Cobros fallidos', message: 'Los intentos rechazados y sus reintentos requieren el registro de cobros y la integración con el medio de pago.' },
+      { title: 'Morosidad', message: 'Los negocios con pagos vencidos y sus días de atraso se calcularán a partir de las facturas y los pagos.' },
     ],
   },
 }

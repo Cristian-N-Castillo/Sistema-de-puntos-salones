@@ -1,12 +1,12 @@
 import { Link, router } from '@inertiajs/react'
 import { Search } from 'lucide-react'
 import { useState } from 'react'
-import { normalizeSearch, sections } from '../Utils/dashboardSections'
+import { normalizeSearch, searchableSections } from '../Utils/dashboardSections'
 
 export default function SectionSearch() {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
-  const matches = sections.filter(({ label }) => normalizeSearch(label).includes(normalizeSearch(query)))
+  const matches = searchableSections.filter(({ label }) => normalizeSearch(label).includes(normalizeSearch(query)))
   const close = () => {
     setOpen(false)
     setQuery('')
