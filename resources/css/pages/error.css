@@ -1,0 +1,6 @@
+.error-page { display: grid; align-content: center; justify-items: start; gap: var(--space-1); min-height: 100dvh; max-width: 520px; margin-inline: auto; padding: var(--space-5) var(--content-padding, 24px); }
+.error-page h1 { margin: 0; font-size: clamp(1.55rem, 2.4vw, 2rem); letter-spacing: -.035em; line-height: 1.2; }
+.error-page p { margin: 0; color: var(--muted); }
+.error-page .error-status { color: var(--accent); font-size: .875rem; font-weight: 650; }
+.error-page a { margin-top: var(--space-2); color: var(--accent); font-weight: 650; }
+.error-page a:hover { text-decoration: underline; }

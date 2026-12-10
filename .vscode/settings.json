@@ -1,0 +1,8 @@
+{
+  "terminal.integrated.env.windows": {
+    "PATH": "${workspaceFolder}\\node_modules\\node\\bin;C:\\laragon\\bin\\php\\php-8.4.12-nts-Win32-vs17-x64;${env:PATH}",
+    "PHP_INI_SCAN_DIR": "${workspaceFolder}\\.kora\\php",
+    "COMPOSER_HOME": "${workspaceFolder}\\.kora\\local\\composer",
+    "npm_config_cache": "${workspaceFolder}\\.kora\\local\\npm"
+  }
+}

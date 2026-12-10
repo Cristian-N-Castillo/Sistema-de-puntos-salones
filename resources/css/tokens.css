@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light;
+  --font: 'Segoe UI', system-ui, sans-serif;
+  /* Paleta Kora: blanco con ciruela. Contraste verificado (WCAG AA) en texto y controles. */
+  --canvas: #fff;
+  --surface: #fff;
+  --ink: #1f1724;
+  --muted: #6b5f70;
+  --border: #ece4ee;
+  --accent: #6a2c70;
+  --accent-soft: #f5eaf6;
+  /* MenÃº lateral en ciruela sÃ³lido; el contenido queda en blanco. */
+  --nav: #5a2260;
+  --nav-ink: #fff;
+  --nav-muted: #ead7ed;
+  --nav-active: #ffffff29;
+  --nav-focus: #fff;
+  --focus: #8e3b96;
+  --brand-mark-bg: #ffffff29;
+  --backdrop: #2a102899;
+  --shadow: 0 10px 32px #3a14401a;
+  --chart: #fbf7fb;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --sidebar-width: 242px;
+  --header-height: 68px;
+}
+
+/* El modo claro es el predeterminado; el oscuro se activa solo con el interruptor del navbar. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #17121a;
+  --surface: #211a24;
+  --ink: #f7f0f8;
+  --muted: #c9b8cc;
+  --border: #3a2e3e;
+  --accent: #e0a8e6;
+  --accent-soft: #3a2340;
+  --nav: #2b1530;
+  --nav-muted: #ead7ed;
+  --nav-active: #ffffff29;
+  --focus: #e7b9ec;
+  --backdrop: #0b070dcc;
+  --chart: #1d1720;
+}

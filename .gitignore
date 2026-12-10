@@ -1,0 +1,17 @@
+/.env
+/.env.*
+!/.env.example
+/.kora/local/
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/Public/build/
+/Public/hot
+/bootstrap/cache/*.php
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/.phpunit.cache/
+!**/.gitkeep
